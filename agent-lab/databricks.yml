@@ -1,0 +1,41 @@
+# Identifies the deployment project
+bundle:
+  name: multi-agent-support
+
+# Configurable deployment parameters
+variables:
+  model_endpoint:
+    description: Foundation model endpoint name
+
+# Databricks resources to provision
+resources:
+  # Defines the hosted application
+  apps:
+    support_app:
+      name: multi-agent-support
+      description: Multi-agent support learning application
+      source_code_path: .
+      resources:
+        - name: foundation-model
+          # connects the application to an existing model
+          serving_endpoint:
+            name: ${var.model_endpoint}
+            # give application identiy permission to invoke themodel
+            permission: CAN_QUERY
+
+# controls which files are uploaded
+sync:
+  exclude:
+    - .venv/**
+    - .git/**
+    - .env
+    - "**/__pycache__/**"
+
+# define deployment environments
+targets:
+  dev:
+    default: true
+    
+    # Where resourcesa re deployed
+    workspace:
+      host: https://dbc-1cff7774-4d77.cloud.databricks.com

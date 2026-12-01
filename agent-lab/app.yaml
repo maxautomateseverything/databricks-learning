@@ -1,0 +1,27 @@
+# Command excuted when databricks starts the app
+command:
+  - streamlit
+  - run
+  - app.py
+
+# environment variables available to the application
+env:
+  # model endpoint used
+- name: MODEL_ENDPOINT
+  # retrieve name using valueFrom configured in Databricks App resource
+  valueFrom: foundation-model
+
+# Python equivalent:
+# config = {
+#     "command": [
+#         "streamlit",
+#         "run",
+#         "app.py"
+#     ],
+#     "env": [
+#         {
+#             "name": "MODEL_ENDPOINT",
+#             "valueFrom": "foundation-model"
+#         }
+#     ]
+# }

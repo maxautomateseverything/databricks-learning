@@ -1,0 +1,15 @@
+schema_version = 1
+
+[agent]
+framework = "langgraph"
+server = "agentbricks"
+deployment_name = "bricks-agent"
+
+[memory_store]
+name = "bricks-agent-ssfuta-memory"
+
+[session_store]
+name = "bricks-agent-ssfuta-sessions"
+
+[tracing]
+experiment_name = "/Shared/agentbricks_traces/bricks-agent-ssfuta"

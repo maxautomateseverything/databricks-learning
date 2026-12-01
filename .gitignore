@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Credentials
+.env
+.env.*
+!.env.example
+.databrickscfg
+
+# Databricks
+.databricks/
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
