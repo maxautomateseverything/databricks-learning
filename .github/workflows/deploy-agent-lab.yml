@@ -43,7 +43,7 @@ jobs:
         uses: databricks/setup-cli@main
 
       - name: Install UV
-        uses: astral-sh/setup-uv@v9
+        uses: astral-sh/setup-uv@v10.4.0
 
       - name: Verify runner environment
         run: |
