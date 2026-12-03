@@ -73,4 +73,4 @@ jobs:
 
       - name: Start or restart application
         if: ${{ inputs.operation == 'deploy-and-run' }}
-        run: databricks bundle run agent_lab -t dev
+        run: databricks bundle run support_app -t dev
