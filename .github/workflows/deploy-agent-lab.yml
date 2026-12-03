@@ -1,0 +1,76 @@
+
+name: Deploy Agent Lab to Databricks
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Select deployment operation
+        required: true
+        type: choice
+        default: validate
+        options:
+          - validate
+          - deploy
+          - deploy-and-run
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agent-lab-dev
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    defaults:
+      run:
+        working-directory: ./agent-lab
+
+    env:
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+      DATABRICKS_AUTH_TYPE: pat
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Databricks CLI
+        uses: databricks/setup-cli@main
+
+      - name: Install UV
+        uses: astral-sh/setup-uv@v9
+
+      - name: Verify runner environment
+        run: |
+          echo "Running on GitHub's cloud runner"
+          hostname
+          pwd
+          ls -la
+          databricks version
+          uv --version
+
+      - name: Verify Databricks authentication
+        run: databricks current-user me
+
+      - name: Check UV lock file
+        run: uv lock --check
+
+      - name: Validate Databricks bundle
+        run: databricks bundle validate -t dev
+
+      - name: Deploy Databricks bundle
+        if: ${{ inputs.operation != 'validate' }}
+        run: databricks bundle deploy -t dev
+
+      - name: Display deployed resources
+        if: ${{ inputs.operation != 'validate' }}
+        run: databricks bundle summary -t dev
+
+      - name: Start or restart application
+        if: ${{ inputs.operation == 'deploy-and-run' }}
+        run: databricks bundle run agent_lab -t dev

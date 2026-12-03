@@ -6,6 +6,7 @@ bundle:
 variables:
   model_endpoint:
     description: Foundation model endpoint name
+    default: databricks-gpt-oss-120b
 
 # Databricks resources to provision
 resources:
@@ -35,6 +36,9 @@ sync:
 targets:
   dev:
     default: true
+
+    variables:
+      model_endpoint: databricks-gpt-oss-120b
     
     # Where resourcesa re deployed
     workspace:
